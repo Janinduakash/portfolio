@@ -1,136 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Janidu Akash | Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Navigation Bar -->
     <header>
         <nav class="navbar">
-            <a href="#home" class="logo">JA<span>.</span></a>
 
-            <ul class="nav-links">
+            <h2 class="logo">JA.</h2>
+
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+
+            <button id="themeBtn">Light Mode</button>
+
+            <button id="menuBtn" class="menu-btn">☰</button>
+
         </nav>
     </header>
 
+
+    <!-- Home Section -->
     <main>
-        <!-- Home Section -->
-        <section id="home" class="hero">
-            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
-            <h1>Hi, I'm <span>Janidu Akash</span></h1>
+        <section id="home" class="home">
 
-            <h2>Software Engineering Student</h2>
+            <div class="home-content">
 
-            <p class="hero-description">
-                I am learning software development and building
-                projects using Java, HTML and CSS.
-                My goal is to become a professional software engineer.
-            </p>
+                <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">View Projects</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
+                <h1>Hello, I'm <span>Janidu Akash</span></h1>
+
+                <h2>Software Engineering Student</h2>
+
+                <p>
+                    I am a beginner software developer.
+                    I enjoy learning programming and creating
+                    simple and useful applications.
+                </p>
+
+                <a href="#projects" class="btn">View My Work</a>
+
             </div>
+
+            <div class="home-image">
+                <img src="assets/profile3.jpeg" alt="Janidu Akash profile photo">
+            </div>
+
         </section>
+
 
         <!-- About Section -->
         <section id="about" class="section">
-            <h2 class="section-title">About <span>Me</span></h2>
 
-            <p class="section-description">
-                I am a Software Engineering student interested in
-                programming, web development and technology.
-                I enjoy learning new skills and solving problems
-                through software.
+            <h2 class="section-title">About Me</h2>
+
+            <p>
+                Hello! My name is Janidu Akash.
+                I am a Software Engineering student.
+
+                I am interested in web development,
+                programming and technology.
+
+                My goal is to become a professional
+                software engineer.
             </p>
+
         </section>
+
 
         <!-- Skills Section -->
         <section id="skills" class="section">
-            <h2 class="section-title">My <span>Skills</span></h2>
 
-            <div class="skills-grid">
-                <div class="skill-card">HTML</div>
-                <div class="skill-card">CSS</div>
-                <div class="skill-card">Java</div>
-                <div class="skill-card">Java Swing</div>
-                <div class="skill-card">JavaScript - Learning</div>
-                <div class="skill-card">Problem Solving</div>
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skills-container">
+
+                <div class="skill">HTML</div>
+
+                <div class="skill">CSS</div>
+
+                <div class="skill">JavaScript</div>
+
+                <div class="skill">Java</div>
+
+                <div class="skill">MySQL</div>
+
             </div>
+
         </section>
+
 
         <!-- Projects Section -->
         <section id="projects" class="section">
-            <h2 class="section-title">My <span>Projects</span></h2>
 
-            <div class="projects-grid">
-                <article class="project-card">
-                    <h3>Water Level Control System</h3>
+            <h2 class="section-title">My Projects</h2>
 
-                    <p>
-                        A Java Swing application that displays
-                        water levels and provides level controls
-                        and warning messages.
-                    </p>
+            <div class="projects-container" id="projectList">
 
-                    <p class="project-tech">Java | Java Swing</p>
+                <p>Loading GitHub projects...</p>
 
-                    <a href="#contact" class="project-link">
-                        Project Information
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <h3>Personal Portfolio Website</h3>
-
-                    <p>
-                        A personal website built to showcase
-                        my skills, projects and learning journey.
-                    </p>
-
-                    <p class="project-tech">HTML | CSS</p>
-
-                    <a href="#contact" class="project-link">
-                        Project Information
-                    </a>
-                </article>
             </div>
+
         </section>
+
 
         <!-- Contact Section -->
         <section id="contact" class="section">
-            <h2 class="section-title">Contact <span>Me</span></h2>
 
-            <p class="section-description">
-                Feel free to contact me about my projects
-                or software development.
-            </p>
+            <h2 class="section-title">Contact Me</h2>
 
-            <a href="mailto:your.email@example.com" class="btn">
-                Send Me an Email
+            <p>You can contact me through GitHub.</p>
+
+            <a href="https://github.com/Janinduakash" target="_blank" class="btn">
+                Visit My GitHub
             </a>
 
-            <p class="contact-note">
-                Replace the example email with your real email address.
-            </p>
         </section>
+
     </main>
 
+
+    <!-- Footer -->
     <footer>
-        <p>© 2026 Janidu Akash. Built with HTML and CSS.</p>
+
+        <p>© 2026 Janidu Akash.</p>
+
     </footer>
 
+
+    <script src="app.js"></script>
+
 </body>
+
 </html>
