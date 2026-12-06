@@ -1,5 +1,5 @@
 
-// 1. Mobile Menu
+//  Mobile Menu
 
 let menuBtn = document.getElementById("menuBtn");
 
@@ -12,7 +12,7 @@ menuBtn.addEventListener("click", function () {
 });
 
 
-// 2. Light and Dark Theme
+//   Light and Dark Theme
 
 let themeBtn = document.getElementById("themeBtn");
 
@@ -33,7 +33,7 @@ themeBtn.addEventListener("click", function () {
 });
 
 
-// 3. Load GitHub Projects
+//  Load GitHub Projects
 
 let projectList = document.getElementById("projectList");
 
