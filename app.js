@@ -1,8 +1,7 @@
 
-//  Mobile Menu
+// Mobile Menu
 
 let menuBtn = document.getElementById("menuBtn");
-
 let navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", function () {
@@ -12,7 +11,7 @@ menuBtn.addEventListener("click", function () {
 });
 
 
-//   Light and Dark Theme
+// Light and Dark Theme
 
 let themeBtn = document.getElementById("themeBtn");
 
@@ -33,22 +32,18 @@ themeBtn.addEventListener("click", function () {
 });
 
 
-
 // Load Selected GitHub Projects
 
 let projectList = document.getElementById("projectList");
 
-// Selected project names
 let selectedProjects = [
-    "WeatherX",
-    "GrillMaster POS",
-    "MyPortfolio",
-    "chatBot",
-    "Daniel-Osei-Photography Public",
+    "WeatherX-",
+    "GrillMaster-POS-Burger-Shop-",
+    "ChatBot-",
+    "Daniel-Osei-Photography",
     "Automotive-Motor-cycle-showroom"
 ];
 
-// Get GitHub repositories
 fetch("https://api.github.com/users/Janinduakash/repos")
 
     .then(function (response) {
@@ -61,38 +56,45 @@ fetch("https://api.github.com/users/Janinduakash/repos")
 
         projectList.innerHTML = "";
 
-        // Filter selected projects
-        let filteredProjects = projects.filter(function (project) {
+        selectedProjects.forEach(function (name) {
 
-            return selectedProjects.includes(project.name);
+            let project = projects.find(function (item) {
+
+                return item.name.toLowerCase() === name.toLowerCase();
+
+            });
+
+            if (project) {
+
+                projectList.innerHTML += `
+
+                    <div class="project-card">
+
+                        <h3>${project.name}</h3>
+
+                        <p>
+                            ${project.description || "No description available"}
+                        </p>
+
+                        <a href="${project.html_url}" target="_blank">
+                            View Project
+                        </a>
+
+                    </div>
+
+                `;
+
+            }
 
         });
 
-        // Display selected projects
-        filteredProjects.forEach(function (project) {
+        if (projectList.innerHTML === "") {
 
-            projectList.innerHTML += `
+            projectList.innerHTML = "No selected projects found.";
 
-                <div class="project-card">
-
-                    <h3>${project.name}</h3>
-
-                    <p>
-                        ${project.description || "No description available"}
-                    </p>
-
-                    <a href="${project.html_url}" target="_blank">
-                        View Project
-                    </a>
-
-                </div>
-
-            `;
-
-        });
+        }
 
     })
-
 
     .catch(function (error) {
 
