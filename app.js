@@ -33,10 +33,22 @@ themeBtn.addEventListener("click", function () {
 });
 
 
-//  Load GitHub Projects
+
+// Load Selected GitHub Projects
 
 let projectList = document.getElementById("projectList");
 
+// Selected project names
+let selectedProjects = [
+    "WeatherX",
+    "GrillMaster POS",
+    "MyPortfolio",
+    "chatBot",
+    "Daniel-Osei-Photography Public",
+    "Automotive-Motor-cycle-showroom"
+];
+
+// Get GitHub repositories
 fetch("https://api.github.com/users/Janinduakash/repos")
 
     .then(function (response) {
@@ -49,29 +61,38 @@ fetch("https://api.github.com/users/Janinduakash/repos")
 
         projectList.innerHTML = "";
 
-        projects.slice(0, 6).forEach(function (project) {
+        // Filter selected projects
+        let filteredProjects = projects.filter(function (project) {
+
+            return selectedProjects.includes(project.name);
+
+        });
+
+        // Display selected projects
+        filteredProjects.forEach(function (project) {
 
             projectList.innerHTML += `
 
-            <div class="project-card">
+                <div class="project-card">
 
-                <h3>${project.name}</h3>
+                    <h3>${project.name}</h3>
 
-                <p>
-                    ${project.description || "No description available"}
-                </p>
+                    <p>
+                        ${project.description || "No description available"}
+                    </p>
 
-                <a href="${project.html_url}" target="_blank">
-                    View Project
-                </a>
+                    <a href="${project.html_url}" target="_blank">
+                        View Project
+                    </a>
 
-            </div>
+                </div>
 
-        `;
+            `;
 
         });
 
     })
+
 
     .catch(function (error) {
 
